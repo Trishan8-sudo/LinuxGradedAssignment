@@ -1,0 +1,144 @@
+Command: lsblk
+Explanation: Lists all storage devices and partitions.
+
+Observations:
+
+Output:
+NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+loop0         7:0    0     4K  1 loop /snap/bare/5
+loop1         7:1    0    74M  1 loop /snap/core22/2411
+loop2         7:2    0  73.9M  1 loop /snap/core22/2045
+loop3         7:3    0  66.8M  1 loop /snap/core24/1587
+loop4         7:4    0   5.1M  1 loop /snap/curl/2405
+loop5         7:5    0 175.5M  1 loop /snap/spotify/97
+loop6         7:6    0   5.1M  1 loop /snap/curl/2404
+loop7         7:7    0 254.9M  1 loop /snap/firefox/7967
+loop8         7:8    0 273.7M  1 loop /snap/firefox/8107
+loop9         7:9    0  16.4M  1 loop /snap/firmware-updater/216
+loop10        7:10   0  18.5M  1 loop /snap/firmware-updater/212
+loop11        7:11   0   516M  1 loop /snap/gnome-42-2204/202
+loop12        7:12   0 531.4M  1 loop /snap/gnome-42-2204/247
+loop13        7:13   0  91.7M  1 loop /snap/gtk-common-themes/1535
+loop14        7:14   0 606.1M  1 loop /snap/gnome-46-2404/153
+loop15        7:15   0   395M  1 loop /snap/mesa-2404/1165
+loop16        7:16   0  15.6M  1 loop /snap/snap-store/1338
+loop17        7:17   0  15.7M  1 loop /snap/snap-store/1367
+loop18        7:18   0  48.4M  1 loop /snap/snapd/26382
+loop19        7:19   0   576K  1 loop /snap/snapd-desktop-integration/315
+loop20        7:20   0  49.3M  1 loop /snap/snapd/26865
+loop21        7:21   0   580K  1 loop /snap/snapd-desktop-integration/361
+loop23        7:23   0 162.5M  1 loop /snap/spotify/93
+loop24        7:24   0  66.8M  1 loop /snap/core24/1643
+sda           8:0    0 465.8G  0 disk 
+├─sda1        8:1    0   200M  0 part 
+├─sda2        8:2    0    16M  0 part 
+├─sda3        8:3    0 464.8G  0 part /media/trishan/0E50FF9450FF812F
+└─sda4        8:4    0   775M  0 part 
+nvme0n1     259:0    0 476.9G  0 disk 
+├─nvme0n1p1 259:1    0    16M  0 part 
+├─nvme0n1p2 259:2    0 351.6G  0 part /mnt
+├─nvme0n1p3 259:3    0     1G  0 part /boot/efi
+└─nvme0n1p4 259:4    0 124.3G  0 part /
+
+This command lists all available storage devices and their partitions.
+It provides a clear view of disks, their sizes, and how they are structured.
+The output helps identify primary storage devices like SSDs or HDDs.
+It is useful for understanding how storage is organized before deployment.
+
+Command: df -h
+Explanation: Shows disk usage in human-readable format.
+
+Observations:
+
+Output:
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.5G  3.0M  1.5G   1% /run
+/dev/nvme0n1p4  122G   33G   84G  28% /
+tmpfs           7.5G  169M  7.4G   3% /dev/shm
+tmpfs           5.0M   16K  5.0M   1% /run/lock
+efivarfs        148K  146K     0 100% /sys/firmware/efi/efivars
+/dev/nvme0n1p3  1.1G  6.2M  1.1G   1% /boot/efi
+tmpfs           1.5G  180K  1.5G   1% /run/user/1000
+/dev/nvme0n1p2  352G   23G  330G   7% /mnt
+/dev/sda3       465G  121G  345G  26% /media/trishan/0E50FF9450FF812F
+
+It displays total, used, and available space for each mounted filesystem.
+The output helps identify partitions that are running low on storage.
+This is important for ensuring sufficient space for applications.
+
+Command: mount
+Explanation: Displays mounted file systems.
+
+Observations:
+
+Output:
+sysfs on /sys type sysfs (rw,nosuid,nodev,noexec,relatime)
+proc on /proc type proc (rw,nosuid,nodev,noexec,relatime)
+udev on /dev type devtmpfs (rw,nosuid,relatime,size=7808680k,nr_inodes=1952170,mode=755,inode64)
+devpts on /dev/pts type devpts (rw,nosuid,noexec,relatime,gid=5,mode=620,ptmxmode=000)
+tmpfs on /run type tmpfs (rw,nosuid,nodev,noexec,relatime,size=1570172k,mode=755,inode64)
+/dev/nvme0n1p4 on / type ext4 (rw,relatime)
+securityfs on /sys/kernel/security type securityfs (rw,nosuid,nodev,noexec,relatime)
+tmpfs on /dev/shm type tmpfs (rw,nosuid,nodev,inode64)
+tmpfs on /run/lock type tmpfs (rw,nosuid,nodev,noexec,relatime,size=5120k,inode64)
+cgroup2 on /sys/fs/cgroup type cgroup2 (rw,nosuid,nodev,noexec,relatime,nsdelegate,memory_recursiveprot)
+none on /sys/fs/pstore type pstore (rw,nosuid,nodev,noexec,relatime)
+efivarfs on /sys/firmware/efi/efivars type efivarfs (rw,nosuid,nodev,noexec,relatime)
+bpf on /sys/fs/bpf type bpf (rw,nosuid,nodev,noexec,relatime,mode=700)
+systemd-1 on /proc/sys/fs/binfmt_misc type autofs (rw,relatime,fd=32,pgrp=1,timeout=0,minproto=5,maxproto=5,direct,pipe_ino=11763)
+debugfs on /sys/kernel/debug type debugfs (rw,nosuid,nodev,noexec,relatime)
+mqueue on /dev/mqueue type mqueue (rw,nosuid,nodev,noexec,relatime)
+hugetlbfs on /dev/hugepages type hugetlbfs (rw,nosuid,nodev,relatime,pagesize=2M)
+tracefs on /sys/kernel/tracing type tracefs (rw,nosuid,nodev,noexec,relatime)
+fusectl on /sys/fs/fuse/connections type fusectl (rw,nosuid,nodev,noexec,relatime)
+configfs on /sys/kernel/config type configfs (rw,nosuid,nodev,noexec,relatime)
+/var/lib/snapd/snaps/bare_5.snap on /snap/bare/5 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/core22_2411.snap on /snap/core22/2411 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/core22_2045.snap on /snap/core22/2045 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/core24_1587.snap on /snap/core24/1587 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/curl_2404.snap on /snap/curl/2404 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/firefox_7967.snap on /snap/firefox/7967 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+/var/lib/snapd/snaps/firefox_8107.snap on /snap/firefox/8107 type squashfs (ro,nodev,relatime,errors=continue,threads=single,x-gdu.hide,x-gvfs-hide)
+and so on.....
+
+This command displays all currently mounted file systems.
+It shows where each storage device or partition is attached in the directory tree.
+The output helps verify that required file systems are properly mounted.
+It is essential for confirming system readiness before application deployment.
+
+Command: df -i
+Explanation: Shows inode usage across file systems.
+
+Observations:
+
+Output:
+Filesystem        Inodes  IUsed     IFree IUse% Mounted on
+tmpfs            1962713   1559   1961154    1% /run
+/dev/nvme0n1p4   8151040 378564   7772476    5% /
+tmpfs            1962713    355   1962358    1% /dev/shm
+tmpfs            1962713      6   1962707    1% /run/lock
+efivarfs               0      0         0     - /sys/firmware/efi/efivars
+/dev/nvme0n1p3         0      0         0     - /boot/efi
+tmpfs             392542    203    392339    1% /run/user/1000
+/dev/nvme0n1p2 345668172  94041 345574131    1% /mnt
+/dev/sda3              0      0         0     - /media/trishan/0E50FF9450FF812F
+
+This command shows inode usage across all file systems.
+Inodes represent the number of files that can be stored, independent of disk space.
+The output helps detect situations where inodes are exhausted even if space is available.
+Monitoring inode usage is important for systems handling many small files.
+
+
+-- Storage Health Observations ---
+
+The system has multiple storage devices and partitions available for use.
+Disk usage is within acceptable limits, with sufficient free space on key partitions.
+All required file systems are properly mounted and accessible.
+Inode usage is within limits, indicating no risk of file count exhaustion.
+
+--- Recommendations ---
+
+Regularly monitor disk usage to prevent storage exhaustion.
+Clean unnecessary or temporary files to free up space.
+Track inode usage, especially in systems generating many small files.
+Consider partitioning or expanding storage for future scalability.

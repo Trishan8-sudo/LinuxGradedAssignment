@@ -1,0 +1,102 @@
+Command: echo "Hello Linux" > original.txt
+Explanation: Creates a file with content for testing links.
+
+Observations:
+
+(File created successfully)
+
+This command creates a new file named original.txt with sample content.
+The file is used as the base file for creating links.
+It confirms successful file creation in the current directory.
+This step is necessary before testing link behavior in Linux.
+
+
+Command: ln original.txt hardlink.txt
+Explanation: Creates a hard link pointing to same inode.
+
+Observations:
+
+(Hard link created)
+
+This command creates a hard link to the original file.
+Both files now point to the same inode and share the same data.
+Any changes made to one file will reflect in the other.
+This demonstrates that hard links are direct references to file data.
+
+Command: ln -s original.txt softlink.txt
+Explanation: Creates a symbolic link pointing to original file.
+
+Observations:
+
+(Symbolic link created)
+
+This command creates a symbolic (soft) link pointing to the original file.
+Unlike hard links, it stores the path of the target file instead of inode.
+It acts like a shortcut and depends on the original file’s existence.
+This helps demonstrate how symbolic links differ from hard links.
+
+Command: ls -li
+Explanation: 
+
+Observations:
+
+Output:
+total 136
+5654411 -rw-rw-r-- 2 trishan trishan    12 Jun 24 02:32 hardlink.txt
+5639411 -rw-rw-r-- 1 trishan trishan  1237 Jun 24 02:40 Link_Analysis_Report.txt
+5654411 -rw-rw-r-- 2 trishan trishan    12 Jun 24 02:32 original.txt
+5654787 -rw-rw-r-- 1 trishan trishan 40963 Jun 24 02:33 output1.png
+5654672 -rw-rw-r-- 1 trishan trishan 40479 Jun 24 02:34 output2.png
+5655034 -rw-rw-r-- 1 trishan trishan 40614 Jun 24 02:39 output3.png
+5655033 lrwxrwxrwx 1 trishan trishan    12 Jun 24 02:38 softlink.txt -> original.txt
+
+This command displays inode numbers along with file details.
+The original file and hard link have the same inode number.
+The symbolic link has a different inode number.
+This confirms that hard links share the same physical data, while soft links do not.
+
+Command: rm original.txt
+Explanation: Deletes original file to observe link behavior.
+
+Observations:
+
+(File deleted)
+
+This command deletes the original file from the directory.
+However, the data is not completely removed if hard links exist.
+The hard link still retains access to the file content.
+This demonstrates how hard links preserve data even after deletion.
+
+Command: ls -l
+Explanation: Checks which links still work after deletion.
+
+Observations:
+
+Output:
+total 260
+-rw-rw-r-- 1 trishan trishan    12 Jun 24 02:32 hardlink.txt
+-rw-rw-r-- 1 trishan trishan  2499 Jun 24 02:43 Link_Analysis_Report.txt
+-rw-rw-r-- 1 trishan trishan 40963 Jun 24 02:33 output1.png
+-rw-rw-r-- 1 trishan trishan 40479 Jun 24 02:34 output2.png
+-rw-rw-r-- 1 trishan trishan 40614 Jun 24 02:39 output3.png
+-rw-rw-r-- 1 trishan trishan 87081 Jun 24 02:41 output4.png
+-rw-rw-r-- 1 trishan trishan 39980 Jun 24 02:41 output5.png
+lrwxrwxrwx 1 trishan trishan    12 Jun 24 02:38 softlink.txt -> original.txt
+
+This command lists the remaining files after deletion.
+The hard link still works and contains the original data.
+The symbolic link becomes broken (dangling link) since the original file is missing.
+This clearly shows the behavioral difference between hard and symbolic links.
+
+
+Comparison: Hard Link vs Symbolic Link
+-> Hard link shares the same inode as the original file
+-> Symbolic link has a different inode and stores file path
+-> Hard link works even after original file is deleted
+-> Symbolic link breaks if original file is removed
+-> Hard links cannot cross file systems, symbolic links can
+
+Conclusions
+-> Hard link shares same inode → still works after deletion
+-> Symbolic link breaks → shows “dangling link”
+-> Hard links cannot span filesystems, symbolic links can

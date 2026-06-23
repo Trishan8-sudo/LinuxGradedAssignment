@@ -1,0 +1,119 @@
+Command: lsof
+Explanation: Lists all open files in the system. Shows which processes are using files.
+
+Observations:
+
+Output:
+code      33993 34004 ThreadPoo              trishan   50w      REG              259,4        47 6160508 /home/trishan/.config/Code/logs/20260624T024647/window1/exthost/vscode.github/GitHub.log
+code      33993 34004 ThreadPoo              trishan   51w      REG              259,4         0 6160510 /home/trishan/.config/Code/logs/20260624T024647/window1/exthost/output_logging_20260624T024649/1-Code.log
+code      33993 34004 ThreadPoo              trishan  103r      REG              259,4    776865 2004846 /usr/share/code/v8_context_snapshot.bin
+code      33993 34005 ThreadPoo              trishan  cwd       DIR              259,4      4096 5373954 /home/trishan
+code      33993 34005 ThreadPoo              trishan  rtd       DIR              259,4      4096       2 /
+code      33993 34005 ThreadPoo              trishan  txt       REG              259,4 192171224 2004782 /usr/share/code/code
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4   6288996 2004844 /usr/share/code/resources.pak
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4     18664 1846880 /usr/lib/x86_64-linux-gnu/libnss_mdns4_minimal.so.2
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4   3042168 2364576 /usr/share/code/resources/app/node_modules/@vscode/spdlog/build/Release/spdlog.node
+code      33993 34005 ThreadPoo              trishan  mem       REG               0,16            359022 anon_inode:[io_uring] (stat: No such file or directory)
+code      33993 34005 ThreadPoo              trishan  DEL       REG               0,28             94336 /dev/shm/.org.chromium.Chromium.OtKGeu
+code      33993 34005 ThreadPoo              trishan  mem       REG               0,16            356131 anon_inode:[io_uring] (stat: No such file or directory)
+code      33993 34005 ThreadPoo              trishan  DEL       REG               0,28             94335 /dev/shm/.org.chromium.Chromium.ra3SEE
+code      33993 34005 ThreadPoo              trishan  DEL       REG               0,28             94276 /dev/shm/.org.chromium.Chromium.xojjsB
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4    520809 2004800 /usr/share/code/locales/en-US.pak
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4  10467680 2004783 /usr/share/code/icudtl.dat
+code      33993 34005 ThreadPoo              trishan  mem       REG               0,16            359020 anon_inode:[io_uring] (stat: No such file or directory)
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4   5719296 1874023 /usr/lib/locale/locale-archive
+code      33993 34005 ThreadPoo              trishan  mem       REG               0,16            359017 anon_inode:[io_uring] (stat: No such file or directory)
+code      33993 34005 ThreadPoo              trishan  DEL       REG               0,28             94330 /dev/shm/.org.chromium.Chromium.Oq8Qfb
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4    188186 1975773 /usr/share/code/chrome_200_percent.pak
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4    115176 1975771 /usr/share/code/chrome_100_percent.pak
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4    776865 2004846 /usr/share/code/v8_context_snapshot.bin
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4     55536 1846819 /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4    141640 1846496 /usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1.1.0
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4    149760 1846680 /usr/lib/x86_64-linux-gnu/libgpg-error.so.0.34.0
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4     80888 1846499 /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4     30792 1846540 /usr/lib/x86_64-linux-gnu/libdatrie.so.1.4.0
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4    534592 1846780 /usr/lib/x86_64-linux-gnu/libjpeg.so.8.2.2
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4    149776 1846686 /usr/lib/x86_64-linux-gnu/libgraphite2.so.3.2.1
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4     14616 1846363 /usr/lib/x86_64-linux-gnu/libXinerama.so.1.0.0
+code      33993 34005 ThreadPoo              trishan  mem       REG              259,4     43464 1846355 /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+and so on..........
+
+This command lists all open files currently being used by the system processes.
+It provides information about which process is accessing which file.
+The output includes file descriptors, process IDs, and file paths.
+This helps identify file usage and detect conflicts or resource locks.
+
+Command: echo "Test Output" > output.txt
+Explanation: Redirects standard output to a file.
+
+Observations:
+
+(File created successfully)
+
+This command redirects standard output into a file named output.txt.
+If the file does not exist, it is created automatically.
+The content "Test Output" is written into the file successfully.
+This demonstrates how output redirection works in Linux.
+
+Command: ls invalidfile 2> error.txt
+Explanation: Redirects error output to a file.
+
+Observations:
+
+(Error redirected to a file)
+
+This command attempts to list a non-existent file, generating an error.
+The error message is redirected to error.txt instead of displaying on the terminal.
+This shows how standard error (file descriptor 2) can be managed separately.
+It is useful for debugging and logging errors in scripts.
+
+Command: ulimit -a
+Explanation: Displays system resource limits like open files.
+
+Observations:
+
+Output:
+real-time non-blocking time  (microseconds, -R) unlimited
+core file size              (blocks, -c) 0
+data seg size               (kbytes, -d) unlimited
+scheduling priority                 (-e) 0
+file size                   (blocks, -f) unlimited
+pending signals                     (-i) 60703
+max locked memory           (kbytes, -l) 1962712
+max memory size             (kbytes, -m) unlimited
+open files                          (-n) 1024
+pipe size                (512 bytes, -p) 8
+POSIX message queues         (bytes, -q) 819200
+real-time priority                  (-r) 0
+stack size                  (kbytes, -s) 8192
+cpu time                   (seconds, -t) unlimited
+max user processes                  (-u) 60703
+virtual memory              (kbytes, -v) unlimited
+file locks                          (-x) unlimited
+
+This command displays system resource limits for the current user.
+It includes limits like maximum open files, memory usage, and CPU time.
+These limits prevent excessive resource consumption by processes.
+Understanding these values helps in diagnosing performance issues.
+
+Command: cat output.txt
+Explanation: Verifies successful output redirection.
+
+Observations:
+
+Output:
+Test Output
+
+This command displays the contents of the file output.txt.
+It confirms that the output redirection in the earlier command was successful.
+The file contains the expected text written previously.
+This verifies proper file write and read operations.
+
+--- Conclusion ---
+
+Linux manages file I/O using file descriptors where:
+0 represents standard input, 1 represents standard output, and 2 represents standard error.
+
+Redirection allows users to control where output and errors are sent, improving debugging and logging.
+System resource limits ensure stability by restricting excessive usage of system resources.
+The investigation confirms proper handling of file access and I/O operations in Linux.

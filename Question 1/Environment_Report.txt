@@ -1,0 +1,92 @@
+
+Command: whoami
+Explanation: This command displays the current logged-in username. It confirms which user account is active.
+
+Observations:
+output -> trishan
+
+This command displays the current logged-in user of the system.
+It confirms which user account is actively being used for operations.
+The output matches the expected username assigned to the system.
+This helps verify that the correct user has logged in before accessing resources.
+
+
+Command: groups
+Explanation: This shows all groups associated with the user. It helps understand access privileges.
+
+Observations:
+output -> trishan adm cdrom sudo dip plugdev users lpadmin
+
+This command shows all groups associated with the current user.
+These groups determine the access permissions the user has on files and directories.
+The output indicates whether the user belongs to administrative or regular groups.
+It helps verify if the user has sufficient privileges to perform required tasks.
+
+
+Command: echo $SHELL
+Explanation: This prints the current shell being used (in this case its bash). It confirms the command interpreter.
+
+Obsevations:
+output -> /bin/bash
+
+This command displays the default shell being used by the user.
+The shell acts as the interface between the user and the operating system.
+The output typically shows /bin/bash or another shell like zsh.
+This confirms the environment in which commands will be executed.
+
+
+Command: pwd
+Explanation: Displays the current working directory. It shows where we are operating in the filesystem.
+
+Observations:
+output -> /home/trishan
+
+This command shows the present working directory.
+It helps identify the exact location in the filesystem where operations are being performed.
+The output confirms whether the user is in the correct workspace.
+This is useful before creating or modifying files and directories.
+
+
+Command: ls -l
+Explanation: Lists files and directories with permissions and details. It helps inspect workspace contents.
+
+Observations:
+output -> 
+total 44
+drwxr-xr-x 2 trishan trishan 4096 Mar 20 20:31  Desktop
+drwxr-xr-x 2 trishan trishan 4096 Mar 18 17:38  Documents
+drwxr-xr-x 2 trishan trishan 4096 Jun 19 14:38  Downloads
+drwxr-xr-x 2 trishan trishan 4096 Mar 18 00:38  Music
+drwxrwxr-x 3 trishan trishan 4096 Mar 19 02:37  Node
+drwxr-xr-x 3 trishan trishan 4096 Mar 18 00:52  Pictures
+drwxr-xr-x 2 trishan trishan 4096 Mar 18 00:38  Public
+drwx------ 8 trishan trishan 4096 Mar 18 18:00  snap
+drwxr-xr-x 2 trishan trishan 4096 Mar 18 00:38  Templates
+drwxr-xr-x 2 trishan trishan 4096 Mar 18 00:38  Videos
+drwxrwxr-x 2 trishan trishan 4096 Mar 18 16:07 'vs code'
+
+This command lists files and directories along with detailed information.
+It shows permissions, ownership, file size, and modification date.
+The output helps verify the contents of the current workspace.
+It also provides insight into file access rights and structure.
+
+
+Command: ping -c 4 google.com
+Explanation: Sends packets to verify network connectivity. Successful replies confirm internet access.
+
+Observations:
+output -> 
+PING google.com (142.250.206.14) 56(84) bytes of data.
+64 bytes from pnmaaa-ax-in-f14.1e100.net (142.250.206.14): icmp_seq=1 ttl=116 time=11.0 ms
+64 bytes from pnmaaa-ax-in-f14.1e100.net (142.250.206.14): icmp_seq=2 ttl=116 time=9.45 ms
+64 bytes from pnmaaa-ax-in-f14.1e100.net (142.250.206.14): icmp_seq=3 ttl=116 time=10.6 ms
+64 bytes from pnmaaa-ax-in-f14.1e100.net (142.250.206.14): icmp_seq=4 ttl=116 time=9.44 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+rtt min/avg/max/mdev = 9.438/10.120/10.969/0.687 ms
+
+This command checks network connectivity by sending packets to a remote server.
+Successful replies indicate that the system has internet access.
+The output includes packet transmission statistics and response time.
+It helps verify that the system can communicate with external networks.

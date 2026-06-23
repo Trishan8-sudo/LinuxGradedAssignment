@@ -1,0 +1,104 @@
+
+Command: mkdir -p project_workspace/docs project_workspace/src
+Explanation: Creates directory structure for project workspace. -p ensures parent directories are created.
+
+Observations:
+
+The following folder structure is created:
+
+project_workspace
+    -docs
+    -src
+
+The -p option ensures that parent directories are created if they do not exist.
+It helps organize files into separate folders like docs and source code.
+This structure improves maintainability and security of project files.
+
+
+Command: touch project_workspace/docs/file1.txt
+Explanation: Creates a sample file for testing permissions.
+
+Observations:
+
+output -> file named file1.txt successfully created inside docs folder.
+
+This command creates an empty file inside the docs directory.
+It is used to simulate a project file for testing permissions.
+The file inherits default permissions based on the system’s umask value.
+This helps in verifying how permissions are assigned initially.
+
+
+Command: ls -l project_workspace/docs
+Explanation: Displays default permissions of the file before modification.
+
+Onservations:
+
+output -> 
+total 0
+-rw-rw-r-- 1 trishan trishan 0 Jun 24 02:04 file1.txt
+
+This command lists files with detailed permissions and ownership.
+It shows read, write, and execute permissions for user, group, and others.
+The output helps verify default permissions before making changes.
+It is useful for auditing file security settings.
+
+
+Command: chmod 750 project_workspace/docs/file1.txt
+Explanation: Changes file1.txt permissions so that only user has full access while others have limited access.
+
+Observations:
+
+output ->
+new permissions of file1.txt:
+-rwxr-x--- 1 trishan trishan 0 Jun 24 02:04 file1.txt
+
+Command: umask
+
+Output:
+0022
+
+Observation:
+The umask value determines the default permissions assigned to newly created files and directories. 
+A value of 0022 removes write permissions from group and other users by default. 
+
+This command modifies directory permissions to restrict access.
+Owner gets full access, group gets limited access, and others get no access.
+This ensures only authorized users can view or modify files.
+It enhances the security of sensitive project data.
+
+
+
+Command: chown $USER:$USER project_workspace/docs/file1.txt
+Explanation: Sets ownership of file to current user and group.
+
+Observations:
+
+Ownership changed
+This command assigns ownership of the file to the current user and group.
+It ensures that the correct user has control over the file.
+Proper ownership prevents unauthorized modifications.
+It is important in multi-user environments for access control.
+
+
+Command: stat project_workspace/docs/file1.txt
+Explanation: The stat command displays detailed metadata of the file including permissions, ownership, and timestamps.
+
+Output (After Permission Modification):
+
+  File: project_workspace/docs/file1.txt
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: 259,4	Inode: 5639119     Links: 1
+Access: (0750/-rwxr-x---)  Uid: ( 1000/ trishan)   Gid: ( 1000/ trishan)
+Access: 2026-06-24 02:04:37.755388499 +0530
+Modify: 2026-06-24 02:04:37.755388499 +0530
+Change: 2026-06-24 02:15:52.993164940 +0530
+ Birth: 2026-06-24 02:04:37.755388499 +0530
+
+Observation:
+The metadata confirms that the permission change was successfully applied. 
+Ownership remains unchanged while the access mode is now restricted to the owner only.
+
+Key Explanation:
+-> Permissions like 750 ensure only authorized users can access files.
+-> Group access allows team collaboration while restricting others.
+-> Umask controls default file security settings.
